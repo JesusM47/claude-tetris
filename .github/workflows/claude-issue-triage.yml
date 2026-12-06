@@ -72,9 +72,19 @@ jobs:
             `--remove-label`. No toques los labels que estén fuera del conjunto.
 
             ## 3. Escribir el diagnóstico
-            Escribe el diagnóstico en español, en Markdown, en el archivo `triage-diagnostico.md`
+            Escribe el diagnóstico en español, en el archivo `triage-diagnostico.md`
             en la raíz del repositorio (usa Write). Se usará después para implementar la solución,
             así que sé concreto y cita archivos, funciones y líneas reales del código.
+
+            El contenido se publicará como comentario en GitHub, así que debe estar en formato
+            Markdown que GitHub (GFM) pueda renderizar correctamente:
+            - Usa encabezados (`##`, `###`), listas con `-` o `1.`, **negritas** y `código` en línea.
+            - Pon los fragmentos de código en bloques con triple backtick y el lenguaje
+              (```js, ```css, ```html).
+            - Usa tablas GFM solo si aportan claridad (con la fila separadora `| --- |`).
+            - Deja una línea en blanco entre bloques (encabezados, listas, párrafos y bloques de código).
+            - No uses HTML, salvo `<details>` para texto muy largo.
+            - No envuelvas todo el documento en un bloque de código.
 
             Estructura:
             ## 🔍 Diagnóstico automático
