@@ -5,8 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tetris</title>
   <link rel="stylesheet" href="style.css" />
+  <script>
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
 </head>
 <body>
+  <button id="theme-toggle" type="button" aria-label="Cambiar a modo claro" aria-pressed="false" title="Cambiar tema">🌙</button>
   <div class="wrapper">
     <h1 class="game-title" aria-label="Tetris">
       <span style="--c:#e57373">T</span><span style="--c:#ffb74d">E</span><span style="--c:#fff176">T</span><span style="--c:#81c784">R</span><span style="--c:#4dd0e1">I</span><span style="--c:#ba68c8">S</span>
