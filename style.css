@@ -243,3 +243,131 @@ kbd {
   outline: 2px solid var(--value);
   outline-offset: 2px;
 }
+
+/* ---- Records y pantalla de inicio ---- */
+.records-card {
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--board-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.records-card[hidden],
+.record-form[hidden] {
+  display: none;
+}
+
+.records-title {
+  font-size: 14px;
+  letter-spacing: 4px;
+  color: var(--value);
+}
+
+.records-card table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.records-card th {
+  padding: 4px;
+  font-size: 10px;
+  color: var(--label);
+  border-bottom: 1px solid var(--border);
+}
+
+.records-card td {
+  padding: 4px;
+  white-space: pre;
+}
+
+.records-card th:nth-child(2),
+.records-card td:nth-child(2) {
+  text-align: left;
+}
+
+.records-card tr.record-current td {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-weight: 700;
+}
+
+.records-card td.records-empty {
+  text-align: center;
+  color: var(--muted);
+}
+
+.records-stats {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.record-message {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--value);
+}
+
+.record-message:empty {
+  display: none;
+}
+
+.record-form {
+  display: flex;
+  gap: 8px;
+}
+
+#record-name {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  user-select: text;
+}
+
+.records-btn {
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--btn-text);
+  background: var(--btn-bg);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.records-btn:hover {
+  background: var(--btn-hover);
+}
+
+.records-btn-main {
+  padding: 10px 40px;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.records-btn-danger,
+.records-btn-danger:hover {
+  background: var(--board-bg);
+  color: var(--muted);
+  border-color: var(--border);
+}
+
+.records-btn-danger:hover {
+  color: #e57373;
+  border-color: #e57373;
+}

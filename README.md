@@ -17,6 +17,7 @@ Implementación del clásico **Tetris** en JavaScript vanilla, usando HTML5 Canv
     - [Opción 1: abrir el archivo directamente](#opción-1-abrir-el-archivo-directamente)
     - [Opción 2: servidor local (recomendado)](#opción-2-servidor-local-recomendado)
   - [Controles](#controles)
+  - [Records](#records)
   - [Cómo funciona](#cómo-funciona)
     - [1. `index.html`](#1-indexhtml)
     - [2. `style.css`](#2-stylecss)
@@ -42,6 +43,7 @@ Es una versión jugable del Tetris clásico con todas las mecánicas que esperar
 - **Sistema de puntuación** clásico de Tetris (100 / 300 / 500 / 800 multiplicado por nivel).
 - **Niveles** que aumentan cada 10 líneas y aceleran la caída.
 - **Pausa** y **Game Over** con opción de reinicio.
+- **Pantalla de inicio** y **tabla de records local** (top 5).
 
 ---
 
@@ -86,6 +88,21 @@ Después abre `http://localhost:8000` en el navegador.
 | `Espacio` | Hard drop (caída instantánea)     |
 | `P`       | Pausar / reanudar                 |
 
+La partida empieza al pulsar **Jugar** en la pantalla de inicio. Antes de eso, y mientras se escribe el nombre tras un Game Over, las teclas del juego no hacen nada.
+
+---
+
+## Records
+
+Las mejores puntuaciones se guardan en el navegador (`localStorage`, clave `tetrisRecords`):
+
+- **Top 5** con nombre, puntos, líneas, nivel y fecha. Se muestra en la pantalla de inicio y en el Game Over.
+- Si la puntuación entra en el top (y es mayor que 0), su fila aparece resaltada y puedes escribir tu nombre (máx. 12 caracteres) y pulsar **Guardar**.
+- El record se guarda nada más terminar la partida con el último nombre usado (o `Jugador`), así que no se pierde si reinicias o cierras la pestaña sin pulsar **Guardar**. Al reiniciar se aplica el nombre que haya en el campo.
+- En caso de empate queda por delante el record más antiguo.
+- **Mejor combo** (piezas consecutivas que eliminan líneas) y **Líneas máx.** (en una sola partida) se actualizan durante el juego, entre o no la puntuación en el top.
+- El botón **Borrar records** de la pantalla de inicio elimina todo, previa confirmación.
+
 ---
 
 ## Cómo funciona
@@ -99,6 +116,7 @@ Define la estructura visual:
 - Un `<canvas id="board">` de **300 × 600** píxeles donde se renderiza el tablero.
 - Un panel lateral con `SCORE`, `LINES`, `LEVEL`, vista de la siguiente pieza y la lista de controles.
 - Un overlay para los estados **PAUSA** y **GAME OVER**.
+- Una pantalla de inicio (`#start-screen`) con la tabla de records y el botón **Jugar**.
 
 ### 2. `style.css`
 
@@ -121,6 +139,8 @@ Contiene toda la lógica del juego. A grandes rasgos:
 ### Flujo del juego
 
 ```
+Pantalla de inicio → botón Jugar
+        ↓
 init()
   ├─ createBoard()                  → matriz vacía
   ├─ next = randomPiece()

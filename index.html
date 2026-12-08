@@ -61,7 +61,26 @@
       <div class="overlay-box">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
+        <div id="gameover-records" class="records-card" hidden>
+          <p id="record-message" class="record-message" aria-live="polite"></p>
+          <form id="record-form" class="record-form" autocomplete="off" hidden>
+            <input id="record-name" type="text" maxlength="12" placeholder="Tu nombre" aria-label="Nombre del jugador" />
+            <button type="submit" class="records-btn">Guardar</button>
+          </form>
+          <div id="gameover-table"></div>
+        </div>
         <button id="restart-btn">Reiniciar</button>
+      </div>
+    </div>
+
+    <div id="start-screen" class="overlay">
+      <div class="overlay-box">
+        <div class="records-card">
+          <h2 class="records-title">RECORDS</h2>
+          <div id="start-records"></div>
+        </div>
+        <button id="play-btn" type="button" class="records-btn records-btn-main">Jugar</button>
+        <button id="clear-records-btn" type="button" class="records-btn records-btn-danger">Borrar records</button>
       </div>
     </div>
     </div>
