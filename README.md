@@ -17,6 +17,7 @@ Implementación del clásico **Tetris** en JavaScript vanilla, usando HTML5 Canv
     - [Opción 1: abrir el archivo directamente](#opción-1-abrir-el-archivo-directamente)
     - [Opción 2: servidor local (recomendado)](#opción-2-servidor-local-recomendado)
   - [Controles](#controles)
+  - [Skins](#skins)
   - [Cómo funciona](#cómo-funciona)
     - [1. `index.html`](#1-indexhtml)
     - [2. `style.css`](#2-stylecss)
@@ -42,6 +43,7 @@ Es una versión jugable del Tetris clásico con todas las mecánicas que esperar
 - **Sistema de puntuación** clásico de Tetris (100 / 300 / 500 / 800 multiplicado por nivel).
 - **Niveles** que aumentan cada 10 líneas y aceleran la caída.
 - **Pausa** y **Game Over** con opción de reinicio.
+- **Tema claro / oscuro** y **skins visuales** (Retro, Neon, Pastel, Pixel art).
 
 ---
 
@@ -88,6 +90,21 @@ Después abre `http://localhost:8000` en el navegador.
 
 ---
 
+## Skins
+
+El selector de la esquina superior derecha cambia la apariencia completa (bloques, tablero y página) sin recargar:
+
+| Skin        | Aspecto                                                    |
+| ----------- | ---------------------------------------------------------- |
+| `Retro`     | Bloques cuadrados y colores planos (por defecto)           |
+| `Neon`      | Tablero negro, colores saturados y brillo con `shadowBlur` |
+| `Pastel`    | Colores suaves y esquinas redondeadas                      |
+| `Pixel art` | Textura de píxeles con luces y sombras sobre cada bloque   |
+
+La skin es independiente del tema claro / oscuro (cada una tiene paleta para ambos) y la preferencia se guarda en `localStorage` (clave `skin`).
+
+---
+
 ## Cómo funciona
 
 El juego se compone de tres archivos que cooperan:
@@ -116,7 +133,8 @@ Contiene toda la lógica del juego. A grandes rasgos:
 - **Limpieza de líneas** (`clearLines`): recorre el tablero de abajo hacia arriba; cada fila completa se elimina y se inserta una vacía en la cima.
 - **Puntuación**: usa la tabla clásica `[0, 100, 300, 500, 800]` multiplicada por el nivel actual; el hard drop suma 2 puntos por celda recorrida y el soft drop 1 punto por fila.
 - **Nivel y velocidad**: el nivel sube cada 10 líneas; la velocidad de caída se calcula como `max(100, 1000 − (level − 1) × 90)` milisegundos.
-- **Ghost piece** (`ghostY`): proyecta la posición final de la pieza actual hacia abajo y la dibuja con `globalAlpha = 0.2`.
+- **Ghost piece** (`ghostY`): proyecta la posición final de la pieza actual hacia abajo y la dibuja con `alpha = 0.2`.
+- **Skins** (`SKINS`, `applySkin`): cada skin define paletas `dark` / `light` y una función `drawCell` en la que delega `drawBlock`; los colores de la página se cambian con variables CSS según `data-skin`.
 
 ### Flujo del juego
 
@@ -173,7 +191,7 @@ Algunos parámetros fáciles de tunear en `game.js`:
 | `COLS`         | Columnas del tablero                     | `10`                  |
 | `ROWS`         | Filas del tablero                        | `20`                  |
 | `BLOCK`        | Tamaño en píxeles de cada celda          | `30`                  |
-| `COLORS`       | Paleta de colores por tipo de pieza      | 7 colores             |
+| `SKINS`        | Paletas y estilo de bloque de cada skin  | 4 skins               |
 | `LINE_SCORES`  | Puntos por 1, 2, 3 o 4 líneas eliminadas | `[0,100,300,500,800]` |
 | `dropInterval` | Velocidad inicial de caída en ms         | `1000`                |
 
