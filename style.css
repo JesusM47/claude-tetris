@@ -15,7 +15,6 @@
   --btn-text: #0f0f17;
   --shadow: rgba(0, 0, 0, 0.6);
   --glow: 12px;
-  --grid: #22222e;
 }
 
 :root[data-theme="light"] {
@@ -35,7 +34,6 @@
   --btn-text: #ffffff;
   --shadow: rgba(40, 40, 70, 0.2);
   --glow: 0px;
-  --grid: #e1e3ec;
 }
 
 *, *::before, *::after {
@@ -242,4 +240,193 @@ kbd {
 #theme-toggle:focus-visible {
   outline: 2px solid var(--value);
   outline-offset: 2px;
+}
+
+/* ---- Skins ---- */
+#skin-select {
+  position: fixed;
+  top: 16px;
+  right: 64px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--board-bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+#skin-select:hover {
+  border-color: var(--value);
+}
+
+#skin-select:focus-visible {
+  outline: 2px solid var(--value);
+  outline-offset: 2px;
+}
+
+/* Retro usa las variables base; el resto las redefine por tema */
+
+/* Neon */
+:root[data-skin="neon"][data-theme="dark"] {
+  --bg: #05050a;
+  --text: #e8f9ff;
+  --board-bg: #0b0b16;
+  --border: #00b8d4;
+  --label: #8f8fd0;
+  --value: #00f6ff;
+  --muted: #a5a5c8;
+  --kbd-bg: #101024;
+  --kbd-border: #d500f9;
+  --kbd-text: #e8f9ff;
+  --btn-bg: #00f6ff;
+  --btn-hover: #7dfbff;
+  --btn-text: #05050a;
+  --shadow: rgba(0, 246, 255, 0.35);
+}
+
+:root[data-skin="neon"][data-theme="light"] {
+  --bg: #f4f0ff;
+  --text: #1a1030;
+  --board-bg: #ffffff;
+  --border: #8e24aa;
+  --label: #5b4a80;
+  --value: #8e00b5;
+  --muted: #463a60;
+  --kbd-bg: #ece4ff;
+  --kbd-border: #8e24aa;
+  --kbd-text: #2a1a48;
+  --btn-bg: #8e00b5;
+  --btn-hover: #aa00d8;
+  --btn-text: #ffffff;
+  --shadow: rgba(213, 0, 249, 0.35);
+}
+
+/* El tablero y la vista previa son negros en ambos temas */
+:root[data-skin="neon"] #board,
+:root[data-skin="neon"] #next-canvas {
+  --board-bg: #000000;
+}
+
+:root[data-skin="neon"][data-theme="dark"] {
+  --glow: 18px;
+}
+
+:root[data-skin="neon"] .value {
+  text-shadow: 0 0 var(--glow) currentColor;
+}
+
+/* Pastel */
+:root[data-skin="pastel"][data-theme="dark"] {
+  --bg: #2a2738;
+  --text: #f1ecf7;
+  --board-bg: #2f2c40;
+  --border: #524d6b;
+  --label: #b3abc9;
+  --value: #c9b6f2;
+  --muted: #c2bbd6;
+  --kbd-bg: #38344c;
+  --kbd-border: #5d577a;
+  --kbd-text: #e4def2;
+  --btn-bg: #c9b6f2;
+  --btn-hover: #dccdfa;
+  --btn-text: #2a2738;
+  --shadow: rgba(20, 15, 40, 0.4);
+}
+
+:root[data-skin="pastel"][data-theme="light"] {
+  --bg: #fdf3f7;
+  --text: #4a3f55;
+  --board-bg: #fffafc;
+  --border: #ebcfdd;
+  --label: #8a728a;
+  --value: #8a5fae;
+  --muted: #6f5d75;
+  --kbd-bg: #fbe8f0;
+  --kbd-border: #e3c3d4;
+  --kbd-text: #5a4a62;
+  --btn-bg: #8a5fae;
+  --btn-hover: #9f74c4;
+  --btn-text: #ffffff;
+  --shadow: rgba(180, 120, 160, 0.25);
+}
+
+:root[data-skin="pastel"] #board,
+:root[data-skin="pastel"] #next-canvas {
+  border-radius: 10px;
+}
+
+:root[data-skin="pastel"] .game-title {
+  filter: saturate(0.65);
+}
+
+/* Pixel art */
+:root[data-skin="pixel"][data-theme="dark"] {
+  --bg: #181818;
+  --text: #f8f8f8;
+  --board-bg: #101010;
+  --border: #7c7c7c;
+  --label: #a4a4a4;
+  --value: #f8b800;
+  --muted: #bcbcbc;
+  --kbd-bg: #282828;
+  --kbd-border: #7c7c7c;
+  --kbd-text: #f8f8f8;
+  --btn-bg: #f8b800;
+  --btn-hover: #fcd860;
+  --btn-text: #181818;
+  --shadow: rgba(0, 0, 0, 0.8);
+}
+
+:root[data-skin="pixel"][data-theme="light"] {
+  --bg: #e8e0c8;
+  --text: #202020;
+  --board-bg: #f8f4e4;
+  --border: #585048;
+  --label: #585048;
+  --value: #a02800;
+  --muted: #403830;
+  --kbd-bg: #d8d0b4;
+  --kbd-border: #585048;
+  --kbd-text: #202020;
+  --btn-bg: #a02800;
+  --btn-hover: #c03800;
+  --btn-text: #ffffff;
+  --shadow: rgba(60, 50, 30, 0.45);
+}
+
+:root[data-skin="pixel"] body,
+:root[data-skin="pixel"] #skin-select {
+  font-family: 'Courier New', Courier, monospace;
+}
+
+:root[data-skin="pixel"] #board,
+:root[data-skin="pixel"] #next-canvas,
+:root[data-skin="pixel"] #skin-select,
+:root[data-skin="pixel"] #theme-toggle,
+:root[data-skin="pixel"] #restart-btn,
+:root[data-skin="pixel"] kbd {
+  border-radius: 0;
+}
+
+/* outline en lugar de un borde más ancho: el canvas no cambia de tamaño */
+:root[data-skin="pixel"] #board {
+  outline: 3px solid var(--border);
+  box-shadow: 8px 8px 0 var(--shadow);
+}
+
+:root[data-skin="pixel"] .game-title span {
+  text-shadow: 4px 4px 0 var(--border);
+}
+
+/* El overlay es oscuro en ambos temas: la puntuación necesita un color claro */
+:root[data-theme="light"] #overlay-score {
+  color: #e8e8f4;
+}
+
+/* En ventanas estrechas, dejar sitio para el selector y el botón de tema sobre el título */
+@media (max-width: 560px) {
+  .wrapper { padding-top: 64px; }
 }
