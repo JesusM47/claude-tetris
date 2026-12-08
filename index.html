@@ -48,10 +48,10 @@
           <span class="label">CONTROLS</span>
           <ul>
             <li><kbd>←</kbd><kbd>→</kbd> mover</li>
-            <li><kbd>↑</kbd> rotar</li>
+            <li><kbd>↑</kbd><kbd>X</kbd> rotar</li>
             <li><kbd>↓</kbd> bajar</li>
             <li><kbd>Space</kbd> caída</li>
-            <li><kbd>P</kbd> pausa</li>
+            <li><kbd>P</kbd><kbd>Esc</kbd> pausa</li>
           </ul>
         </div>
       </aside>
@@ -62,6 +62,28 @@
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
         <button id="restart-btn">Reiniciar</button>
+      </div>
+    </div>
+
+    <div id="pause-menu" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title" tabindex="-1">
+      <div class="overlay-box">
+        <p id="pause-title">PAUSA</p>
+        <div id="pause-main" class="pause-view">
+          <button id="resume-btn" class="pause-btn" type="button">Reanudar</button>
+          <button id="pause-restart-btn" class="pause-btn" type="button">Reiniciar</button>
+          <button id="controls-btn" class="pause-btn" type="button">Ver controles</button>
+          <label class="pause-level" for="start-level">
+            Nivel inicial
+            <select id="start-level" aria-describedby="start-level-hint"></select>
+          </label>
+          <p id="start-level-hint">Se aplica en la próxima partida</p>
+        </div>
+        <div id="pause-controls" class="pause-view hidden">
+          <div class="controls">
+            <ul id="pause-controls-list"></ul>
+          </div>
+          <button id="controls-back-btn" class="pause-btn" type="button">Volver</button>
+        </div>
       </div>
     </div>
     </div>

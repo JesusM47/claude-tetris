@@ -122,8 +122,8 @@ function clearLines() {
   if (cleared) {
     lines += cleared;
     score += (LINE_SCORES[cleared] || 0) * level;
-    level = Math.floor(lines / 10) + 1;
-    dropInterval = Math.max(100, 1000 - (level - 1) * 90);
+    level = Math.max(gameStartLevel, Math.floor(lines / 10) + 1);
+    dropInterval = dropIntervalFor(level);
     updateHUD();
   }
 }
@@ -247,13 +247,14 @@ function togglePause() {
   if (gameOver) return;
   paused = !paused;
   if (!paused) {
+    closePauseMenu();
+    // El tiempo en pausa no cuenta. dropAccum se conserva a propósito:
+    // reiniciarlo permitiría congelar la caída pausando una y otra vez.
     lastTime = performance.now();
     loop(lastTime);
   } else {
     cancelAnimationFrame(animId);
-    overlayTitle.textContent = 'PAUSA';
-    overlayScore.textContent = '';
-    overlay.classList.remove('hidden');
+    openPauseMenu();
   }
 }
 
@@ -279,22 +280,111 @@ function init() {
   board = createBoard();
   score = 0;
   lines = 0;
-  level = 1;
+  gameStartLevel = startLevel;
+  level = gameStartLevel;
   paused = false;
   gameOver = false;
-  dropInterval = 1000;
+  dropInterval = dropIntervalFor(level);
   dropAccum = 0;
   lastTime = performance.now();
   next = randomPiece();
   spawn();
   updateHUD();
   overlay.classList.add('hidden');
+  closePauseMenu();
   cancelAnimationFrame(animId);
   animId = requestAnimationFrame(loop);
 }
 
+// ---- Menú de pausa ----
+const MAX_START_LEVEL = 10; // a partir del nivel 11 la caída ya está en el mínimo
+
+const pauseMenu = document.getElementById('pause-menu');
+const pauseMain = document.getElementById('pause-main');
+const pauseControls = document.getElementById('pause-controls');
+const resumeBtn = document.getElementById('resume-btn');
+const pauseRestartBtn = document.getElementById('pause-restart-btn');
+const controlsBtn = document.getElementById('controls-btn');
+const controlsBackBtn = document.getElementById('controls-back-btn');
+const startLevelSelect = document.getElementById('start-level');
+
+let startLevel = loadStartLevel(); // elegido para la próxima partida
+let gameStartLevel;                // nivel con el que empezó la partida en curso
+
+function loadStartLevel() {
+  try {
+    const saved = Number(localStorage.getItem('startLevel'));
+    if (Number.isInteger(saved) && saved >= 1 && saved <= MAX_START_LEVEL) return saved;
+  } catch (e) {}
+  return 1;
+}
+
+function dropIntervalFor(lvl) {
+  return Math.max(100, 1000 - (lvl - 1) * 90);
+}
+
+function showPauseView(view) {
+  pauseMain.classList.toggle('hidden', view !== pauseMain);
+  pauseControls.classList.toggle('hidden', view !== pauseControls);
+}
+
+function openPauseMenu() {
+  showPauseView(pauseMain);
+  pauseMenu.classList.remove('hidden');
+  // El foco va al contenedor y no a un botón: así Space no reanuda por accidente
+  pauseMenu.focus();
+}
+
+function closePauseMenu() {
+  // Quitar el foco para que Space (caída) no reactive un botón
+  if (pauseMenu.contains(document.activeElement)) document.activeElement.blur();
+  pauseMenu.classList.add('hidden');
+}
+
+// Mantiene el foco de Tab dentro del menú
+function cyclePauseFocus(backwards) {
+  const items = [...pauseMenu.querySelectorAll('button, select')].filter(el => el.offsetParent);
+  const i = items.indexOf(document.activeElement);
+  let target;
+  if (i === -1) target = backwards ? items.length - 1 : 0;
+  else target = (i + (backwards ? -1 : 1) + items.length) % items.length;
+  items[target].focus();
+}
+
+for (let i = 1; i <= MAX_START_LEVEL; i++) startLevelSelect.add(new Option(i, i));
+startLevelSelect.value = startLevel;
+
+// La lista de teclas se copia del panel lateral para no duplicarla
+document.getElementById('pause-controls-list').innerHTML =
+  document.querySelector('.panel .controls ul').innerHTML;
+
+resumeBtn.addEventListener('click', togglePause);
+pauseRestartBtn.addEventListener('click', init);
+controlsBtn.addEventListener('click', () => {
+  showPauseView(pauseControls);
+  controlsBackBtn.focus();
+});
+controlsBackBtn.addEventListener('click', () => {
+  showPauseView(pauseMain);
+  controlsBtn.focus();
+});
+startLevelSelect.addEventListener('change', () => {
+  startLevel = Number(startLevelSelect.value);
+  try { localStorage.setItem('startLevel', startLevel); } catch (e) {}
+});
+
 document.addEventListener('keydown', e => {
-  if (e.code === 'KeyP') { togglePause(); return; }
+  // Con Ctrl/Cmd se deja pasar el atajo del navegador (p. ej. imprimir)
+  if ((e.code === 'KeyP' || e.code === 'Escape') && !e.ctrlKey && !e.metaKey) {
+    if (e.target === startLevelSelect) e.preventDefault(); // sin búsqueda por letra
+    if (!e.repeat) togglePause();
+    return;
+  }
+  if (paused && e.code === 'Tab') {
+    e.preventDefault();
+    cyclePauseFocus(e.shiftKey);
+    return;
+  }
   if (paused || gameOver) return;
   switch (e.code) {
     case 'ArrowLeft':
